@@ -1,0 +1,90 @@
+query MyPayments {
+  myPayments {
+    id
+    stripePaymentIntentId
+    amount
+    currency
+    status
+    description
+    receiptUrl
+    createdAt
+    updatedAt
+  }
+}
+
+query MySubscription {
+  mySubscription {
+    id
+    stripeCustomerId
+    stripeSubscriptionId
+    stripePriceId
+    planType
+    status
+    currentPeriodStart
+    currentPeriodEnd
+    cancelAtPeriodEnd
+    canceledAt
+    createdAt
+    updatedAt
+  }
+}
+
+query AvailablePrices {
+  availablePrices {
+    id
+    productId
+    productName
+    productDescription
+    unitAmount
+    currency
+    interval
+    active
+  }
+}
+
+mutation CreatePaymentIntent($input: CreatePaymentInput!) {
+  createPaymentIntent(input: $input) {
+    clientSecret
+    paymentIntentId
+    amount
+    currency
+  }
+}
+
+mutation CreateCheckoutSession($input: CreateCheckoutSessionInput!) {
+  createCheckoutSession(input: $input) {
+    sessionId
+    url
+  }
+}
+
+mutation CreateSubscription($input: CreateSubscriptionInput!) {
+  createSubscription(input: $input) {
+    id
+    stripeCustomerId
+    stripeSubscriptionId
+    stripePriceId
+    planType
+    status
+    currentPeriodStart
+    currentPeriodEnd
+    cancelAtPeriodEnd
+    createdAt
+    updatedAt
+  }
+}
+
+mutation CancelSubscription {
+  cancelSubscription {
+    id
+    status
+    cancelAtPeriodEnd
+    canceledAt
+  }
+}
+
+mutation CreateBillingPortalSession($returnUrl: String!) {
+  createBillingPortalSession(returnUrl: $returnUrl) {
+    url
+  }
+}

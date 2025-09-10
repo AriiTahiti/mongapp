@@ -1,0 +1,21 @@
+query GetUsers {
+  users {
+    id
+    email
+    firstName
+    lastName
+    createdAt
+    updatedAt
+  }
+}
+
+query GetUser($id: String!) {
+  user(id: $id) {
+    id
+    email
+    firstName
+    lastName
+    createdAt
+    updatedAt
+  }
+}
